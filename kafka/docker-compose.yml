@@ -1,0 +1,14 @@
+# Optional: a single-node Kafka-compatible broker (Redpanda) for the streaming version.
+# Written from the tools' documented usage; not run as part of this project's tests.
+services:
+  redpanda:
+    image: redpandadata/redpanda:latest
+    command:
+      - redpanda
+      - start
+      - --smp=1
+      - --overprovisioned
+      - --kafka-addr=PLAINTEXT://0.0.0.0:9092
+      - --advertise-kafka-addr=PLAINTEXT://localhost:9092
+    ports:
+      - "9092:9092"
